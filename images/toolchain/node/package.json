@@ -5,7 +5,7 @@
   "dependencies": {
     "cspell": "10.3.6",
     "lefthook": "2.1.14",
-    "markdownlint-cli2": "0.23.3",
+    "markdownlint-cli2": "0.24.2",
     "rust-just": "1.57.0"
   },
   "overrides": {
