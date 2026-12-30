@@ -39,7 +39,8 @@ Each tool in the image keeps its own licence, which the SBOM records.
 
 ## Layout
 
-Each image lives in `images/<name>/`, beside the structure tests that gate it. Where an image also carries a
+Each image lives in `images/<name>/`, beside the `goss.yaml` that gates it, which goss checks from inside a
+container started from the image. Where an image also carries a
 `consumer/` repository, the tests run that repository's `just verify` inside the image as a GitHub Actions
 job would: as UID 1001, offline, with the runner's own Node hosting actions. `docker-bake.hcl` defines every
 image's build, and the test and audit scripts take their list of images from it.
