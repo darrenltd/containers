@@ -1,0 +1,80 @@
+# rumdl config — https://github.com/rvben/rumdl
+# `rumdl check` lints and `rumdl fmt` fixes what it can. The Justfile, the git hooks, CI inside the
+# toolchain image and the rumdl editor extension all read this one file.
+
+[global]
+disable = ["no-inline-html"]
+
+# CLAUDE.md is a one-line `@AGENTS.md` import, with no heading to give it. rumdl reads this list as
+# .gitignore does, so the leading slash matches the root's own file alone, and it binds a file a
+# git hook names on the command line as well as a directory walk.
+exclude = ["/CLAUDE.md"]
+
+# rumdl rechecks only what changed. Keep the cache in the gitignored tmp/.
+cache-dir = "tmp/rumdl-cache"
+
+# One house style for every marker below. rumdl's default for each is "consistent", which takes the
+# style from a file's first use, so two files could disagree and both pass.
+[code-block-style]
+style = "fenced"
+
+[code-fence-style]
+style = "backtick"
+
+[descriptive-link-text]
+prohibited-texts = ["click here", "here", "link", "more"]
+
+[emphasis-style]
+style = "asterisk"
+
+[heading-style]
+style = "atx"
+
+[hr-style]
+style = "---"
+
+# A line runs to 130 characters, and so does a table row: rumdl skips tables by default, hence
+# `tables`. A code block holds commands to keep verbatim, so it runs to any length.
+[line-length]
+code-blocks = false
+line-length = 130
+tables = true
+
+# A label keeps the URL at the foot of the file, so a target used five times is written once and a
+# paragraph reads as prose rather than as a path. `rumdl fmt` converts any other form.
+[link-image-style]
+autolink = false
+inline = false
+shortcut = false
+url-inline = false
+
+[no-duplicate-heading]
+siblings-only = true
+
+# Trailing spaces are invisible in an editor and a diff, so a hard line break is a backslash.
+[no-trailing-spaces]
+hard-break-style = "backslash"
+
+[ol-prefix]
+style = "ordered"
+
+# A shortcut reference whose definition has gone renders as literal text, which is legal Markdown,
+# so the defaults report nothing. This reports it; escape a genuine \[sic\], or list it in `ignore`.
+[reference-links-images]
+shortcut-syntax = true
+
+[strong-style]
+style = "asterisk"
+
+# A compact table pads no column, so a changed cell changes its own row alone, where aligned pipes
+# re-pad every row a longer cell widens.
+[table-format]
+enabled = true
+style = "compact"
+
+[ul-indent]
+indent = 2
+style = "fixed"
+
+[ul-style]
+style = "dash"

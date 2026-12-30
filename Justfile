@@ -59,10 +59,12 @@ scripts:
     shellcheck scripts/*.sh
     shfmt --diff scripts/*.sh
 
+# `check`, not `fmt`: `fmt` exits 0 while a finding it cannot fix remains. Naming no path keeps the
+# scope .rumdl.toml sets.
 [doc('Lint Markdown')]
 [group('check')]
 markdown:
-    markdownlint-cli2 "**/*.md"
+    rumdl check
 
 [doc('Lint YAML')]
 [group('check')]
@@ -79,7 +81,7 @@ format-check:
 format:
     just --fmt
     shfmt --write scripts/*.sh
-    markdownlint-cli2 --fix "**/*.md"
+    rumdl fmt
 
 [doc('Spell-check the tree in British English')]
 [group('check')]

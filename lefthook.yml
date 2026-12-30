@@ -5,9 +5,9 @@ pre-commit:
         cspell:
             glob: "*"
             run: cspell lint --no-progress --no-must-find-files {staged_files}
-        markdownlint:
+        rumdl:
             glob: "*.md"
-            run: markdownlint-cli2 {staged_files}
+            run: rumdl check {staged_files}
         yamllint:
             glob: "*.{yml,yaml}"
             run: yamllint --strict {staged_files}

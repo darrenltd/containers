@@ -3,6 +3,7 @@ version: "0.2"
 language: en
 words:
     - lefthook
+    - rumdl
     - shellcheck
     - shfmt
     - taplo

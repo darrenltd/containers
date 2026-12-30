@@ -13,6 +13,9 @@ pre-commit:
         markdownlint:
             glob: "*.md"
             run: markdownlint-cli2 {staged_files}
+        rumdl:
+            glob: "*.md"
+            run: rumdl check {staged_files}
         vale:
             glob: "*.md"
             run: vale {staged_files}

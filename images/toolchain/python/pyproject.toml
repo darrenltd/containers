@@ -3,6 +3,7 @@ name = "toolchain-python-tools"
 version = "0.0.0"
 requires-python = "==3.14.*"
 dependencies = [
+    "rumdl==0.4.3",
     "yamllint==1.38.0",
     "zizmor==1.30.1",
 ]

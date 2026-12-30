@@ -8,7 +8,7 @@ The container images behind WhatIsHeDoing projects, built, tested, scanned and s
 from `just verify`, for amd64 and arm64. Mount a repository at `/workspace` and run any of them:
 
 ```sh
-docker run --rm --volume "$PWD:/workspace" ghcr.io/whatishedoing/toolchain markdownlint-cli2 "**/*.md"
+docker run --rm --volume "$PWD:/workspace" ghcr.io/whatishedoing/toolchain rumdl check .
 ```
 
 In GitHub Actions, run a whole job inside it. The image builds on Wolfi, which links glibc, so the runner can
