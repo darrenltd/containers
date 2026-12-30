@@ -77,6 +77,11 @@ commandTests:
       command: python3
       args: [-c, "import sys; print(sys.version_info >= (3, 14))"]
       expectedOutput: ["True"]
+    - name: rumdl catches a second top-level heading
+      command: sh
+      args: [-c, "printf '# One\\n\\n# Two\\n' > /tmp/probe.md && rumdl check /tmp/probe.md"]
+      exitCode: 1
+      expectedOutput: ["MD025"]
     - name: shellcheck catches legacy backticks
       command: sh
       args: [-c, "printf '#!/bin/sh\\necho `date`\\n' | shellcheck -"]
