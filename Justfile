@@ -93,7 +93,7 @@ spellcheck:
 build:
     docker buildx bake --load {{ native_platform }}
 
-[doc('Run each image structure tests against the loaded build')]
+[doc("Run each image's goss checks and consumer gate against the loaded build")]
 [group('check')]
 test: build
     bash scripts/test.sh

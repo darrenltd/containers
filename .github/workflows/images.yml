@@ -32,10 +32,8 @@ jobs:
                 include:
                     - arch: amd64
                       runner: ubuntu-26.04
-                      structure-test-sha256: fa35e89512a8978585f76cf41397956d2e3a30c62c2ad3fb857b1597074d14ca
                     - arch: arm64
                       runner: ubuntu-26.04-arm
-                      structure-test-sha256: 801826ed107222120eb6df8c143b7de752cfebbe3aebfeea576e7098486917c2
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -58,20 +56,8 @@ jobs:
               if: matrix.arch == 'amd64'
               run: docker run --rm --volume "$PWD:/workspace" "$IMAGE:dev" just lint-files spellcheck
 
-            - name: Install container-structure-test
-              env:
-                  ARCH: ${{ matrix.arch }}
-                  CHECKSUM: ${{ matrix.structure-test-sha256 }}
-              run: |
-                  binary="$RUNNER_TEMP/bin/container-structure-test"
-                  mkdir -p "$RUNNER_TEMP/bin"
-                  curl --fail --silent --show-error --location --max-time 60 --output "$binary" \
-                      "https://github.com/GoogleContainerTools/container-structure-test/releases/download/v1.22.1/container-structure-test-linux-$ARCH"
-                  echo "$CHECKSUM  $binary" | sha256sum --check
-                  chmod +x "$binary"
-                  echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-
-            - name: Structure and consumer tests
+            # scripts/image-test.sh fetches and verifies goss itself, so the runner and the Mac test alike.
+            - name: Image and consumer tests
               run: bash scripts/test.sh
 
             - name: Log in to GHCR

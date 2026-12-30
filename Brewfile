@@ -1,6 +1,5 @@
 # Gate tools that `just verify` and the git hooks call.
 brew "actionlint"
-brew "container-structure-test"
 brew "cspell"
 brew "gitleaks"
 brew "hadolint"

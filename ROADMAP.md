@@ -4,7 +4,7 @@ The container images behind WhatIsHeDoing projects, replacing eight unmaintained
 between 2019 and 2021.
 
 **Now:** A repository verifies in the image.
-**Last updated:** 2026-10-09.
+**Last updated:** 2026-12-30.
 
 > Now holds unfinished work only, capped at three items. A finished item collapses to one Shipped line.
 
@@ -36,7 +36,6 @@ with a token that can only push, before it lapses.
 | Item | Why not yet |
 | --- | --- |
 | Gate on fixable critical vulnerabilities | About 200 of 223 findings sit in upstream tools' Go builds; audit reports |
-| Drop the `braces` waiver and overrides | Each waits on a fixed upstream release; the waiver lapses 2027-01-09 |
 | Drop the actionlint runner labels | Waits on an actionlint release that knows Ubuntu 26.04 (rhysd/actionlint#682) |
 | Dev Container Feature | Waits on one repository using the image in CI |
 | `just upgrade` for base images | Dependabot covers it until a local, cooldown-aware bump pays |
@@ -46,6 +45,7 @@ with a token that can only push, before it lapses.
 
 ## Shipped
 
+- Toolchain tested by goss from inside the image, without markdownlint-cli2 or its braces waiver (c6176a6).
 - Toolchain on Wolfi, without uv, pushed as zstd: an arm64 pull drops from 263 MB to 164 MB.
 - Toolchain mirrored to Docker Hub, signed, from every `main` publish (acc59a4).
 - Eight old Docker Hub images deprecated, each naming its replacement.

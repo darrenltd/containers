@@ -15,14 +15,14 @@ words:
     - cosign
     - cspell
     - devcontainer
+    - dgoss
     - Dockerfiles
     - gitleaks
+    - gossfile
     - hadolint
     - justfile
-    - katex
     - lefthook
     - lockfiles
-    - markdownlint
     - pinact
     - pnpm
     - pyproject
